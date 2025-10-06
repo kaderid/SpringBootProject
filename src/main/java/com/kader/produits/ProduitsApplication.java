@@ -21,7 +21,7 @@ public class ProduitsApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-		repositoryRestConfiguration.exposeIdsFor(Produit.class); 
+		repositoryRestConfiguration.exposeIdsFor(Produit.class, Categorie.class);
 		
 	}
 
