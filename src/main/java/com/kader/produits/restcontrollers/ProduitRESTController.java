@@ -4,7 +4,9 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -28,22 +30,26 @@ public class ProduitRESTController {
 	
 	}   
 	
-	@RequestMapping(value="/{id}",method = RequestMethod.GET)
+	@RequestMapping(value="/getbyid/{id}",method = RequestMethod.GET)
+	//@GetMapping("/getbyid/{id}")
 	public Produit getProduitById(@PathVariable("id") Long id) {	
 		return produitService.getProduit(id);
     }
 	
-	@RequestMapping(method = RequestMethod.POST)
+	@RequestMapping(path="/addprod",method = RequestMethod.POST) 
+	//@PostMapping("/addprod")
 	public Produit createProduit(@RequestBody Produit produit) {
 		return produitService.saveProduit(produit);
 	}
 	
-	@RequestMapping(method = RequestMethod.PUT)
+	@RequestMapping(path="/updateprod",method = RequestMethod.PUT)
+	//@PutMapping("/updateprod")
 	public Produit updateProduit(@RequestBody Produit produit) {
 		return produitService.updateProduit(produit);
 	}
 	
-	@RequestMapping(value="/{id}",method = RequestMethod.DELETE)
+	@RequestMapping(value="/delprod/{id}",method = RequestMethod.DELETE) 
+	//@DeleteMapping("/delprod/{id}")
 	public void deleteProduit(@PathVariable("id") Long id)
 	{
 		produitService.deleteProduitById(id);
@@ -54,7 +60,7 @@ public class ProduitRESTController {
 		return produitService.findByCategorieIdCat(idCat);
 	 }
 
-	@RequestMapping(value="/prodsByName/{nom}",method = RequestMethod.GET)
+	@RequestMapping(value="/prodscat/{idCat}",method = RequestMethod.GET) 
 	public List<Produit> findByNomProduitContains(@PathVariable("nom") String nom) {
 		return produitService.findByNomProduitContains(nom);
 	}
