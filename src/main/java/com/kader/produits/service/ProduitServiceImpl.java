@@ -3,6 +3,7 @@ package com.kader.produits.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import com.kader.produits.entities.Categorie;
@@ -15,6 +16,7 @@ public class ProduitServiceImpl implements ProduitService {
 	@Autowired
 	ProduitRepository produitRepository;
 	
+	@PreAuthorize("hasAuthority('ADMIN')")
 	@Override
 	public Produit saveProduit(Produit p) {
 		return produitRepository.save(p);
